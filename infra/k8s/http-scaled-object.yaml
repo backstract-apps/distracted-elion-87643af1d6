@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: distracted-elion-87643af1d6-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-9e5b1e-coll-533a8c25717449c0855d75c18e97bf2b/ # e.g. /infallible-naveen-... distracted-elion-87643af1d6/
+  scaleTargetRef:
+    name: distracted-elion-87643af1d6-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: distracted-elion-87643af1d6-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
